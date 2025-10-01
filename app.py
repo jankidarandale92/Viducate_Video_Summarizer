@@ -27,7 +27,7 @@ def get_transcript(url):
     return full_text
 
 def summarize_transcript(transcript_text):
-    model = genai.GenerativeModel("gemini-1.5-flash") 
+    model = genai.GenerativeModel("gemini-2.5-flash") 
     response = model.generate_content(
         f"Summarize this transcript in a few paragraphs:\n\n{transcript_text}"
     )
@@ -35,7 +35,7 @@ def summarize_transcript(transcript_text):
 
 def generate_quiz(url):
     transcript_text = get_transcript(url)
-    model = genai.GenerativeModel("gemini-1.5-flash")
+    model = genai.GenerativeModel("gemini-2.5-flash")
     response = model.generate_content(
         """Respond ONLY with a valid JSON object in this format:
         {
@@ -44,7 +44,7 @@ def generate_quiz(url):
             ...
           ]
         }
-        Important: **The 'answer' field must be exactly one of the 'options' strings, not letters.**
+        Important: *The 'answer' field must be exactly one of the 'options' strings, not letters.*
         Transcript:
         """ + transcript_text
     )
@@ -89,7 +89,7 @@ def chat_with_video(user_question):
     """Answer user questions based on the stored transcript."""
     if not current_transcript:
         return "⚠ Please load a video first using the Summarize or Quiz button."
-    model = genai.GenerativeModel("gemini-1.5-flash")
+    model = genai.GenerativeModel("gemini-2.5-flash")
     response = model.generate_content(
         f"You are an assistant. Answer the question using ONLY the following video transcript:\n\n"
         f"Transcript:\n{current_transcript}\n\n"
